@@ -1,12 +1,14 @@
-# This project was generated with 0.3.22 using template: https://github.com/beeware/briefcase-template@v0.3.22
+# This project was generated with 0.4.8 using template: https://github.com/beeware/briefcase-template @ v0.4.8
 [tool.briefcase]
-project_name = "Toga Toast App"
+project_name = "togatoastapp"
 bundle = "com.example"
 version = "0.0.1"
 url = "https://example.com/togatoastapp"
-license.file = "LICENSE"
-author = "Jane Developer"
-author_email = "jane@example.com"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "tct123", email = "42028373+tct123@users.noreply.github.com" },
+]
 
 [tool.briefcase.app.togatoastapp]
 formal_name = "Toga Toast App"
@@ -16,32 +18,29 @@ long_description = """More details about the app should go here.
 sources = ["src/togatoastapp"]
 test_sources = ["tests"]
 
-requires = ["toga_toast"]
+requires = ["toga-toast"]
 test_requires = ["pytest"]
 
 [tool.briefcase.app.togatoastapp.macOS]
-universal_build = true
-requires = ["toga-cocoa~=0.5.0", "std-nslog~=1.0.3"]
+requires = ["toga-cocoa~=0.6.0", "std-nslog~=2.0.0; python_version < '3.14'"]
 
 [tool.briefcase.app.togatoastapp.linux]
-requires = ["toga-gtk~=0.5.0"]
+requires = ["toga-gtk~=0.6.0"]
 
 [tool.briefcase.app.togatoastapp.linux.system.debian]
 system_requires = [
     # Needed to compile pycairo wheel
     "libcairo2-dev",
-    # Needed to compile PyGObject wheel
-    "libgirepository1.0-dev",
+    "libgirepository-2.0-dev",
 ]
 
 system_runtime_requires = [
     # Needed to provide GTK and its GI bindings
     "gir1.2-gtk-3.0",
-    "libgirepository-1.0-1",
+    "libgirepository-2.0-0",
     # Dependencies that GTK looks for at runtime
     "libcanberra-gtk3-module",
     # Needed to provide WebKit2 at runtime
-    # Note: Debian 11 and Ubuntu 20.04 require gir1.2-webkit2-4.0 instead
     # "gir1.2-webkit2-4.1",
 ]
 
@@ -61,7 +60,7 @@ system_runtime_requires = [
     # Dependencies that GTK looks for at runtime
     "libcanberra-gtk3",
     # Needed to provide WebKit2 at runtime
-    # "webkit2gtk3",
+    # "webkit2gtk4.1",
 ]
 
 [tool.briefcase.app.togatoastapp.linux.system.suse]
@@ -132,30 +131,36 @@ linuxdeploy_plugins = ["DEPLOY_GTK_VERSION=3 gtk"]
 
 [tool.briefcase.app.togatoastapp.linux.flatpak]
 flatpak_runtime = "org.gnome.Platform"
-flatpak_runtime_version = "47"
+flatpak_runtime_version = "48"
 flatpak_sdk = "org.gnome.Sdk"
 
 [tool.briefcase.app.togatoastapp.windows]
-requires = ["toga-winforms~=0.5.0"]
+requires = ["toga-winforms~=0.6.0"]
 
 # Mobile deployments
 [tool.briefcase.app.togatoastapp.iOS]
-requires = ["toga-iOS~=0.5.0", "std-nslog~=1.0.3"]
+requires = ["toga-iOS~=0.6.0"]
 
 [tool.briefcase.app.togatoastapp.android]
-requires = ["toga-android~=0.5.0"]
+requires = ["toga-android~=0.6.0"]
 
-base_theme = "Theme.MaterialComponents.Light.DarkActionBar"
+base_theme = "Theme.Material3.DayNight"
 
 build_gradle_dependencies = [
-    "com.google.android.material:material:1.12.0",
+    "com.google.android.material:material:1.13.0",
     # Needed for DetailedList
-    "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
+    # "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
     # Needed for MapView
-    "org.osmdroid:osmdroid-android:6.1.20",
+    # "org.osmdroid:osmdroid-android:6.1.20",
+    # Needed for WebView
+    # "androidx.webkit:webkit:1.15.0",
 ]
+
+# Needed for WebView
+# build_gradle_extra_content="""
+# chaquopy.defaultConfig.staticProxy("toga_android.widgets.internal.webview")
+# """
 
 # Web deployments
 [tool.briefcase.app.togatoastapp.web]
-requires = ["toga-web~=0.5.0"]
-style_framework = "Shoelace v2.3"
+requires = ["toga-web~=0.6.0"]
