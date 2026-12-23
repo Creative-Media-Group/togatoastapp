@@ -17,6 +17,7 @@ class TogaToastApp(toga.App):
         show the main window.
         """
         main_box = toga.Box(
+            align_items="center",
             children=[
                 toga.Button(
                     text="Trigger toastmessage",
